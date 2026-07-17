@@ -55,15 +55,15 @@ canvas {
 }
 
 .game-stage {
-  width: min(100%, 1100px);
+  width: min(100%, 800px, calc((100dvh - 190px) * 0.8));
   display: grid;
   gap: 14px;
 }
 
 #game-container {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  min-height: 360px;
+  aspect-ratio: 4 / 5;
+  min-height: 0;
   position: relative;
   overflow: hidden;
   border: 4px solid var(--olive);
@@ -322,7 +322,6 @@ canvas {
   }
 
   #game-container {
-    min-height: 270px;
     border-width: 3px;
     box-shadow:
       5px 5px 0 #000,
@@ -355,10 +354,6 @@ canvas {
 @media (max-width: 430px) {
   .app-shell {
     padding: 5px;
-  }
-
-  #game-container {
-    min-height: 248px;
   }
 
   .player-gate {
@@ -523,10 +518,10 @@ window.ALERCES_LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAL4AAAAzCAIAA
 
     </script>
     <script>
-const GAME_WIDTH = 960;
-const GAME_HEIGHT = 720;
+const GAME_WIDTH = 800;
+const GAME_HEIGHT = 1000;
 const CELL = 28;
-const BOARD_X = 28;
+const BOARD_X = 78;
 const BOARD_Y = 94;
 
 const LAYOUT = [
@@ -1172,51 +1167,52 @@ class AlercitoCityRun extends Phaser.Scene {
 
   createHud() {
     const g = this.add.graphics().setDepth(9);
-    this.drawPixelFrame(g, 692, 18, 248, 684, PALETTE.olive, PALETTE.panel);
+    this.drawPixelFrame(g, 62, 650, 676, 324, PALETTE.olive, PALETTE.panel);
 
     g.fillStyle(PALETTE.wallMid, 1);
-    g.fillRect(710, 100, 212, 3);
-    g.fillRect(710, 196, 212, 3);
-    g.fillRect(710, 296, 212, 3);
-    g.fillRect(710, 464, 212, 3);
-    g.fillRect(710, 550, 212, 3);
+    g.fillRect(78, 746, 644, 3);
+    g.fillRect(78, 842, 644, 3);
+    g.fillRect(250, 664, 3, 70);
+    g.fillRect(436, 664, 3, 70);
+    g.fillRect(556, 664, 3, 70);
+    g.fillRect(400, 760, 3, 70);
 
-    this.hudLabel(816, 39, "PUNTAJE", 17, "#b4d65b");
-    this.scoreText = this.hudLabel(816, 65, "000000", 27, "#f4f0dc");
-    this.hudLabel(816, 118, "MEJOR", 15, "#83a83b");
-    this.highScoreText = this.hudLabel(816, 143, "000000", 22, "#f4f0dc");
+    this.hudLabel(164, 666, "PUNTAJE", 14, "#b4d65b");
+    this.scoreText = this.hudLabel(164, 690, "000000", 24, "#f4f0dc");
+    this.hudLabel(344, 666, "MEJOR", 13, "#83a83b");
+    this.highScoreText = this.hudLabel(344, 690, "000000", 22, "#f4f0dc");
     this.playerNameText = this.hudLabel(
-      816,
-      178,
+      344,
+      724,
       "JUGADOR  " + (this.playerName || "---"),
       10,
       "#68dcff",
     );
 
-    this.hudLabel(754, 218, "NIVEL", 13, "#83a83b");
-    this.levelText = this.hudLabel(754, 244, "01", 24, "#f4f0dc");
-    this.hudLabel(866, 218, "VIDAS", 13, "#83a83b");
-    this.hudLabel(816, 282, "FISCALIZACION MIRAFLORES", 9, "#68dcff");
+    this.hudLabel(498, 666, "NIVEL", 13, "#83a83b");
+    this.levelText = this.hudLabel(498, 692, "01", 23, "#f4f0dc");
+    this.hudLabel(640, 666, "VIDAS", 13, "#83a83b");
 
-    this.hudLabel(816, 306, "MODO INGENIERO", 14, "#b4d65b");
-    this.modeText = this.hudLabel(816, 328, "INACTIVO", 11, "#7d8d85");
-    this.hudPowerRow(1, "LLAVE MAESTRA", 374, "#f5c85b");
-    this.hudPowerRow(2, "PLANO DE OBRA", 395, "#68dcff");
-    this.hudPowerRow(3, "TORRE ALERCES", 416, "#83a83b");
-    this.hudPowerRow(4, "CASCO INGENIERO", 437, "#b4d65b");
-    this.hudLabel(816, 478, "POWER UPS", 13, "#b4d65b");
+    this.hudLabel(238, 760, "MODO INGENIERO", 14, "#b4d65b");
+    this.modeText = this.hudLabel(238, 783, "INACTIVO", 11, "#7d8d85");
+    this.hudLabel(238, 825, "FISCALIZACION MIRAFLORES", 9, "#68dcff");
+    this.hudPowerRow(1, "LLAVE MAESTRA", 426, 762, "#f5c85b");
+    this.hudPowerRow(2, "PLANO DE OBRA", 426, 781, "#68dcff");
+    this.hudPowerRow(3, "TORRE ALERCES", 426, 800, "#83a83b");
+    this.hudPowerRow(4, "CASCO INGENIERO", 426, 819, "#b4d65b");
+    this.hudLabel(194, 854, "POWER UPS", 13, "#b4d65b");
 
     this.powerGraphics = this.add.graphics().setDepth(10);
     this.itemGraphics = this.add.graphics().setDepth(10);
     this.lifeSprites = [];
     for (let i = 0; i < 3; i += 1) {
-      const sprite = this.createAlercitoSprite(832 + i * 32, 260, 44, 0).setDepth(10);
+      const sprite = this.createAlercitoSprite(610 + i * 34, 711, 46, 0).setDepth(10);
       this.lifeSprites.push(sprite);
     }
 
-    this.sideMascot = this.createAlercitoSprite(816, 614, 126, 3).setDepth(10);
-    this.hudLabel(816, 650, "VAMOS,", 14, "#f4f0dc");
-    this.hudLabel(816, 672, "ALERCITO!", 19, "#b4d65b");
+    this.sideMascot = this.createAlercitoSprite(600, 900, 112, 3).setDepth(10);
+    this.hudLabel(600, 930, "VAMOS,", 12, "#f4f0dc");
+    this.hudLabel(600, 948, "ALERCITO!", 17, "#b4d65b");
   }
 
   hudLabel(x, y, text, size, color) {
@@ -1232,14 +1228,14 @@ class AlercitoCityRun extends Phaser.Scene {
       .setDepth(10);
   }
 
-  hudPowerRow(number, label, y, color) {
+  hudPowerRow(number, label, x, y, color) {
     const badge = this.add.graphics().setDepth(10);
     badge.fillStyle(PALETTE.black, 1);
-    badge.fillRect(718, y - 2, 24, 18);
+    badge.fillRect(x, y - 2, 24, 18);
     badge.fillStyle(Phaser.Display.Color.HexStringToColor(color).color, 1);
-    badge.fillRect(720, y, 20, 14);
+    badge.fillRect(x + 2, y, 20, 14);
     this.add
-      .text(730, y + 1, String(number), {
+      .text(x + 12, y + 1, String(number), {
         fontFamily: '"Courier New", monospace',
         fontSize: "11px",
         fontStyle: "bold",
@@ -1248,7 +1244,7 @@ class AlercitoCityRun extends Phaser.Scene {
       .setOrigin(0.5, 0)
       .setDepth(11);
     this.add
-      .text(750, y, label, {
+      .text(x + 32, y, label, {
         fontFamily: '"Courier New", monospace',
         fontSize: "11px",
         fontStyle: "bold",
@@ -1283,16 +1279,16 @@ class AlercitoCityRun extends Phaser.Scene {
 
     g.clear();
     g.fillStyle(PALETTE.black, 1);
-    g.fillRect(718, 347, 196, 18);
+    g.fillRect(108, 805, 260, 16);
     g.fillStyle(PALETTE.wallMid, 1);
-    g.fillRect(721, 350, 190, 12);
+    g.fillRect(111, 808, 254, 10);
     g.fillStyle(PALETTE.panel, 1);
-    g.fillRect(724, 353, 184, 6);
+    g.fillRect(114, 811, 248, 4);
     if (ratio > 0) {
       g.fillStyle(ratio > 0.35 ? PALETTE.teal : PALETTE.gold, 1);
-      g.fillRect(724, 353, Math.round(184 * ratio), 6);
+      g.fillRect(114, 811, Math.round(248 * ratio), 4);
       g.fillStyle(PALETTE.white, 0.55);
-      g.fillRect(726, 354, Math.max(0, Math.round(180 * ratio)), 2);
+      g.fillRect(116, 812, Math.max(0, Math.round(244 * ratio)), 1);
     }
   }
 
@@ -1302,8 +1298,8 @@ class AlercitoCityRun extends Phaser.Scene {
     g.clear();
 
     SPECIAL_ITEMS.forEach((type, index) => {
-      const x = 718 + index * 50;
-      const y = 503;
+      const x = 90 + index * 52;
+      const y = 880;
       const active = this.itemsCollected.has(type);
       g.fillStyle(active ? PALETTE.olive : PALETTE.wallMid, 1);
       g.fillRect(x, y, 42, 40);
@@ -2190,11 +2186,11 @@ class AlercitoCityRun extends Phaser.Scene {
     shade.setInteractive();
 
     const panel = this.add.graphics();
-    this.drawPixelFrame(panel, 220, 96, 520, 538, PALETTE.olive, PALETTE.panel);
+    this.drawPixelFrame(panel, 140, 130, 520, 740, PALETTE.olive, PALETTE.panel);
     panel.fillStyle(PALETTE.gold, 1);
-    panel.fillRect(246, 120, 468, 4);
+    panel.fillRect(166, 156, 468, 4);
     panel.fillStyle(PALETTE.teal, 1);
-    panel.fillRect(246, 606, 468, 3);
+    panel.fillRect(166, 840, 468, 3);
 
     const title = mode === "ready" ? "ALERCITO" : mode === "paused" ? "PAUSA" : "FIN DE RONDA";
     const subtitle =
@@ -2204,7 +2200,7 @@ class AlercitoCityRun extends Phaser.Scene {
           ? (this.playerName || "JUGADOR") + " - DISTRITO EN ESPERA"
           : (this.playerName || "JUGADOR") + "  " + String(this.score).padStart(6, "0");
     const titleText = this.add
-      .text(480, 140, title, {
+      .text(400, 190, title, {
         fontFamily: '"Courier New", monospace',
         fontSize: mode === "ready" ? "44px" : "35px",
         fontStyle: "bold",
@@ -2212,17 +2208,17 @@ class AlercitoCityRun extends Phaser.Scene {
       })
       .setOrigin(0.5, 0);
     const subtitleText = this.add
-      .text(480, 191, subtitle, {
+      .text(400, 244, subtitle, {
         fontFamily: '"Courier New", monospace',
         fontSize: "18px",
         fontStyle: "bold",
         color: mode === "ready" ? "#f5c85b" : "#f4f0dc",
       })
       .setOrigin(0.5, 0);
-    const hero = this.createAlercitoSprite(480, 365, 290, 3);
+    const hero = this.createAlercitoSprite(400, 500, 330, 3);
 
     const buttonLabel = mode === "ready" ? "JUGAR" : mode === "paused" ? "CONTINUAR" : "OTRA PARTIDA";
-    const button = this.createPixelButton(480, 560, 230, 54, buttonLabel, () => {
+    const button = this.createPixelButton(400, 790, 230, 54, buttonLabel, () => {
       if (mode === "ready") this.startRun();
       else if (mode === "paused") this.togglePause();
       else this.restartRun();
